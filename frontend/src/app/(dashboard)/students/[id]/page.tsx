@@ -212,14 +212,14 @@ export default function StudentDetailsPage() {
       </div>
 
       {/* Progress Workflow Tracker */}
-      <div className="bg-white border border-gray-200 p-6 rounded-2xl shadow-sm">
+      <div className="bg-white border border-gray-200 p-6 rounded-2xl shadow-sm overflow-hidden">
         <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-6">Workflow Progress</h3>
-        <div className="flex flex-col md:flex-row items-center justify-between relative space-y-4 md:space-y-0">
-          {/* Connecting Line (Desktop) */}
-          <div className="absolute left-0 right-0 top-1/2 h-0.5 bg-gray-200 -translate-y-1/2 hidden md:block z-0" />
+        <div className="flex flex-row items-center justify-between relative overflow-x-auto pb-4 scrollbar-none whitespace-nowrap min-w-full">
+          {/* Connecting Line (Horizontal) */}
+          <div className="absolute left-10 right-10 top-5 h-0.5 bg-gray-200 z-0" />
           <div
-            className="absolute left-0 top-1/2 h-0.5 bg-indigo-600 -translate-y-1/2 hidden md:block z-0 transition-all duration-300"
-            style={{ width: `${(currentStepIndex / (STEPS.length - 1)) * 100}%` }}
+            className="absolute left-10 top-5 h-0.5 bg-indigo-600 z-0 transition-all duration-300"
+            style={{ width: `${(currentStepIndex / (STEPS.length - 1)) * 85}%` }}
           />
 
           {STEPS.map((step, idx) => {
@@ -228,7 +228,7 @@ export default function StudentDetailsPage() {
             const isPending = idx > currentStepIndex;
 
             return (
-              <div key={step.id} className="flex flex-col items-center z-10 relative px-4 text-center">
+              <div key={step.id} className="flex-shrink-0 flex flex-col items-center z-10 relative px-6 text-center">
                 <div
                   className={`w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm border-2 transition-all ${
                     isCompleted
@@ -255,51 +255,51 @@ export default function StudentDetailsPage() {
 
       {/* Details & Action Panels */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        {/* Navigation Tabs */}
-        <div className="lg:col-span-1 flex flex-col space-y-2 bg-white p-4 border border-gray-200 rounded-2xl shadow-sm h-fit">
+        {/* Navigation Tabs (Responsive: Segmented Control on Mobile, Sidebar on Desktop) */}
+        <div className="lg:col-span-1 flex flex-row lg:flex-col bg-gray-100 lg:bg-white p-1 lg:p-4 border-0 lg:border border-gray-200 rounded-xl lg:rounded-2xl lg:shadow-sm h-fit space-x-1 lg:space-x-0 lg:space-y-2 w-full">
           <button
             onClick={() => setActiveTab('details')}
-            className={`flex items-center space-x-3 px-4 py-3 rounded-lg text-sm font-semibold transition-colors text-left ${
+            className={`flex items-center rounded-lg text-xs lg:text-sm font-bold transition-all duration-200 justify-center lg:justify-start px-3 lg:px-4 py-2.5 lg:py-3 space-x-2 flex-1 lg:flex-none ${
               activeTab === 'details'
-                ? 'bg-indigo-50 text-indigo-700'
-                : 'text-gray-600 hover:bg-gray-50'
+                ? 'bg-white lg:bg-indigo-50 text-indigo-700 shadow-sm lg:shadow-none border border-gray-200 lg:border-transparent'
+                : 'text-gray-500 hover:text-gray-800 lg:text-gray-600 lg:hover:bg-gray-50'
             }`}
           >
-            <User className="h-5 w-5" />
-            <span>Student Details</span>
+            <User className="h-4 w-4 lg:h-5 lg:w-5 flex-shrink-0" />
+            <span><span className="hidden lg:inline">Student </span>Details</span>
           </button>
           <button
             onClick={() => setActiveTab('payment')}
-            className={`flex items-center justify-between px-4 py-3 rounded-lg text-sm font-semibold transition-colors text-left ${
+            className={`flex items-center rounded-lg text-xs lg:text-sm font-bold transition-all duration-200 justify-center lg:justify-start px-3 lg:px-4 py-2.5 lg:py-3 space-x-2 flex-1 lg:flex-none ${
               activeTab === 'payment'
-                ? 'bg-indigo-50 text-indigo-700'
-                : 'text-gray-600 hover:bg-gray-50'
+                ? 'bg-white lg:bg-indigo-50 text-indigo-700 shadow-sm lg:shadow-none border border-gray-200 lg:border-transparent'
+                : 'text-gray-500 hover:text-gray-800 lg:text-gray-600 lg:hover:bg-gray-50'
             }`}
           >
-            <div className="flex items-center space-x-3">
-              <CreditCard className="h-5 w-5" />
-              <span>Registration Fee</span>
+            <div className="flex items-center space-x-2">
+              <CreditCard className="h-4 w-4 lg:h-5 lg:w-5 flex-shrink-0" />
+              <span><span className="hidden lg:inline">Registration </span>Fee</span>
             </div>
             {student.status !== 'created' && (
-              <span className="bg-green-100 text-green-800 text-[10px] px-2 py-0.5 rounded font-bold uppercase">
+              <span className="bg-green-100 text-green-800 text-[9px] lg:text-[10px] px-1.5 py-0.5 rounded font-black uppercase tracking-wider flex-shrink-0">
                 Paid
               </span>
             )}
           </button>
           <button
             onClick={() => setActiveTab('slot')}
-            className={`flex items-center justify-between px-4 py-3 rounded-lg text-sm font-semibold transition-colors text-left ${
+            className={`flex items-center rounded-lg text-xs lg:text-sm font-bold transition-all duration-200 justify-center lg:justify-start px-3 lg:px-4 py-2.5 lg:py-3 space-x-2 flex-1 lg:flex-none ${
               activeTab === 'slot'
-                ? 'bg-indigo-50 text-indigo-700'
-                : 'text-gray-600 hover:bg-gray-50'
+                ? 'bg-white lg:bg-indigo-50 text-indigo-700 shadow-sm lg:shadow-none border border-gray-200 lg:border-transparent'
+                : 'text-gray-500 hover:text-gray-800 lg:text-gray-600 lg:hover:bg-gray-50'
             }`}
           >
-            <div className="flex items-center space-x-3">
-              <Calendar className="h-5 w-5" />
-              <span>Exam Slot Booking</span>
+            <div className="flex items-center space-x-2">
+              <Calendar className="h-4 w-4 lg:h-5 lg:w-5 flex-shrink-0" />
+              <span>Exam Slot<span className="hidden lg:inline"> Booking</span></span>
             </div>
             {student.examSlotId && (
-              <span className="bg-indigo-100 text-indigo-800 text-[10px] px-2 py-0.5 rounded font-bold uppercase">
+              <span className="bg-indigo-100 text-indigo-800 text-[9px] lg:text-[10px] px-1.5 py-0.5 rounded font-black uppercase tracking-wider flex-shrink-0">
                 Booked
               </span>
             )}

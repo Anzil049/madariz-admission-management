@@ -129,14 +129,14 @@ export default function AdmissionsPage() {
         </p>
       </div>
 
-      {/* Tabs / Filter Navigation */}
-      <div className="flex border-b border-gray-200 space-x-6 text-sm font-semibold">
+      {/* Tabs / Filter Navigation (Responsive: Segmented Control on Mobile, Border Underline on Desktop) */}
+      <div className="flex flex-row overflow-x-auto pb-1 md:pb-0 scrollbar-none whitespace-nowrap bg-gray-100 md:bg-transparent p-1 md:p-0 rounded-xl md:rounded-none md:border-b md:border-gray-200 space-x-1 md:space-x-6 text-xs md:text-sm font-semibold w-full">
         {(
           [
-            { id: 'all', label: 'All Applications' },
-            { id: 'pending_exam', label: 'Pending Exam Marks' },
-            { id: 'pending_course', label: 'Pending Course Assignment' },
-            { id: 'completed', label: 'Admissions Completed' },
+            { id: 'all', label: 'All Applications', mobileLabel: 'All' },
+            { id: 'pending_exam', label: 'Pending Exam Marks', mobileLabel: 'Pending Exam' },
+            { id: 'pending_course', label: 'Pending Course Assignment', mobileLabel: 'Pending Course' },
+            { id: 'completed', label: 'Admissions Completed', mobileLabel: 'Admitted' },
           ] as const
         ).map((tab) => {
           const isActive = filter === tab.id;
@@ -144,13 +144,14 @@ export default function AdmissionsPage() {
             <button
               key={tab.id}
               onClick={() => setFilter(tab.id)}
-              className={`pb-3 border-b-2 transition-all ${
+              className={`flex-shrink-0 px-3 md:px-0 py-2.5 md:py-0 md:pb-3 rounded-lg md:rounded-none transition-all ${
                 isActive
-                  ? 'border-indigo-600 text-indigo-600'
-                  : 'border-transparent text-gray-500 hover:text-gray-900'
+                  ? 'bg-white md:bg-transparent text-indigo-700 md:text-indigo-600 md:border-b-2 md:border-indigo-600 shadow-sm md:shadow-none'
+                  : 'text-gray-500 hover:text-gray-900 md:hover:text-gray-900'
               }`}
             >
-              {tab.label}
+              <span className="hidden md:inline">{tab.label}</span>
+              <span className="inline md:hidden">{tab.mobileLabel}</span>
             </button>
           );
         })}

@@ -2,9 +2,9 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { useAuthStore } from '@/store/useAuthStore';
-import { Users, FileSpreadsheet, CalendarRange, UserPlus } from 'lucide-react';
+import { Users, FileSpreadsheet, CalendarRange, UserPlus, LogOut } from 'lucide-react';
 
 interface SidebarProps {
   isOpen?: boolean;
@@ -13,7 +13,14 @@ interface SidebarProps {
 
 export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
   const pathname = usePathname();
-  const { user } = useAuthStore();
+  const router = useRouter();
+  const { user, logout } = useAuthStore();
+
+  const handleLogout = async () => {
+    await logout();
+    onClose?.();
+    router.push('/');
+  };
 
   if (!user) return null;
 
@@ -89,8 +96,21 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
         </div>
       </div>
 
-      <div className="px-6 text-[11px] text-gray-400 font-medium">
-        Logged in as <span className="text-gray-600 font-semibold">{user.email}</span>
+      {/* Bottom Container */}
+      <div className="space-y-4">
+        <div className="px-4 md:hidden">
+          <button
+            onClick={handleLogout}
+            className="w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-sm font-semibold text-red-600 bg-red-50 hover:bg-red-100 transition-colors focus:outline-none"
+          >
+            <LogOut className="h-5 w-5 text-red-500" />
+            <span>Sign Out</span>
+          </button>
+        </div>
+
+        <div className="px-6 text-[11px] text-gray-400 font-medium">
+          Logged in as <span className="text-gray-600 font-semibold">{user.email}</span>
+        </div>
       </div>
     </aside>
   );

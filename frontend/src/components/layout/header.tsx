@@ -40,9 +40,9 @@ export const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
         </span>
       </div>
 
-      <div className="flex items-center space-x-4">
+      <div className="flex items-center space-x-2 sm:space-x-4">
         {user && (
-          <div className="flex items-center space-x-2 bg-gray-50 px-3 py-1.5 rounded-lg border border-gray-200">
+          <div className="flex items-center space-x-2 bg-gray-50 px-2 sm:px-3 py-1.5 rounded-lg border border-gray-200">
             <UserIcon className="h-4 w-4 text-gray-500" />
             <div className="text-left">
               <p className="text-xs font-semibold text-gray-700 leading-none">{user.name}</p>
@@ -53,7 +53,8 @@ export const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
 
         <button
           onClick={handleLogout}
-          className="flex items-center space-x-1.5 px-3 py-1.5 border border-red-200 text-red-600 rounded-lg hover:bg-red-50 transition-colors text-xs font-medium focus:outline-none"
+          className="hidden sm:flex items-center space-x-1.5 px-2.5 sm:px-3 py-1.5 border border-red-200 text-red-600 rounded-lg hover:bg-red-50 transition-colors text-xs font-medium focus:outline-none"
+          title="Sign Out"
         >
           <LogOut className="h-3.5 w-3.5" />
           <span>Sign Out</span>
