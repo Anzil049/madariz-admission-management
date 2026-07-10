@@ -66,8 +66,8 @@ export default function StudentListPage() {
       </div>
 
       {students && students.length > 0 && (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <div className="bg-white border border-gray-200 p-5 rounded-2xl shadow-sm flex items-center justify-between">
+        <div className="flex flex-row overflow-x-auto pb-3 gap-5 scrollbar-none whitespace-nowrap min-w-full md:grid md:grid-cols-3 md:overflow-x-visible md:pb-0">
+          <div className="bg-white border border-gray-200 p-5 rounded-2xl shadow-sm flex items-center justify-between flex-shrink-0 w-64 md:w-auto">
             <div>
               <span className="text-xs font-bold text-gray-500 uppercase tracking-wider block">Total Applications</span>
               <span className="text-2xl font-extrabold text-gray-950 mt-1 block">{students.length}</span>
@@ -77,7 +77,7 @@ export default function StudentListPage() {
             </div>
           </div>
 
-          <div className="bg-white border border-gray-200 p-5 rounded-2xl shadow-sm flex items-center justify-between">
+          <div className="bg-white border border-gray-200 p-5 rounded-2xl shadow-sm flex items-center justify-between flex-shrink-0 w-64 md:w-auto">
             <div>
               <span className="text-xs font-bold text-gray-500 uppercase tracking-wider block">Pending Exams</span>
               <span className="text-2xl font-extrabold text-gray-950 mt-1 block">
@@ -89,7 +89,7 @@ export default function StudentListPage() {
             </div>
           </div>
 
-          <div className="bg-white border border-gray-200 p-5 rounded-2xl shadow-sm flex items-center justify-between">
+          <div className="bg-white border border-gray-200 p-5 rounded-2xl shadow-sm flex items-center justify-between flex-shrink-0 w-64 md:w-auto">
             <div>
               <span className="text-xs font-bold text-gray-500 uppercase tracking-wider block">Completed Admissions</span>
               <span className="text-2xl font-extrabold text-gray-950 mt-1 block">
