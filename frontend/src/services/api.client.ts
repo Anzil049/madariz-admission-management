@@ -61,6 +61,19 @@ apiClient.interceptors.response.use(
             window.location.href = '/login';
           }
         }
+        
+        const backendMessage = refreshError.response?.data?.message;
+        const cleanMsg = (backendMessage === 'Invalid refresh token' || backendMessage === 'Refresh token is missing')
+          ? 'Your session has expired. Please sign in again.'
+          : (backendMessage || 'Session expired.');
+
+        // Update error message dynamically for frontend queries
+        if (refreshError.response?.data) {
+          refreshError.response.data.message = cleanMsg;
+        } else {
+          refreshError.message = cleanMsg;
+        }
+
         return Promise.reject(refreshError);
       }
     }

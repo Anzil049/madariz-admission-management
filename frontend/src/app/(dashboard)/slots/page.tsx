@@ -13,6 +13,14 @@ export default function SlotManagementPage() {
   const [time, setTime] = useState('10:00 AM');
   const [capacity, setCapacity] = useState<number>(20);
 
+  const getTodayString = () => {
+    const today = new Date();
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, '0');
+    const day = String(today.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  };
+
   // Query
   const { data: slots, isLoading, error } = useQuery<ExamSlot[]>({
     queryKey: ['exam-slots'],
@@ -85,6 +93,7 @@ export default function SlotManagementPage() {
               <input
                 type="date"
                 required
+                min={getTodayString()}
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
                 className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-200 focus:border-indigo-500"

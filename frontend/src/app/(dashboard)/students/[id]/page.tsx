@@ -418,48 +418,68 @@ export default function StudentDetailsPage() {
                   )}
                   <p className="text-sm text-gray-500">Select one slot to schedule your child's entrance exam.</p>
 
-                  {isSlotsLoading ? (
-                    <div className="animate-pulse space-y-2">
-                      <div className="h-10 bg-gray-150 rounded"></div>
-                      <div className="h-10 bg-gray-150 rounded"></div>
-                    </div>
-                  ) : !slots || slots.length === 0 ? (
-                    <p className="text-sm text-gray-400 italic">No predefined exam slots created by the admission team yet.</p>
-                  ) : (
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                      {slots.map((slot) => {
-                        const isSelected = selectedSlot === slot._id;
-                        const isFull = slot.bookedCount >= slot.capacity;
+                  {(() => {
+                    const today = new Date();
+                    today.setHours(0, 0, 0, 0);
 
-                        return (
-                          <button
-                            key={slot._id}
-                            disabled={isFull || bookingMutation.isPending}
-                            onClick={() => setSelectedSlot(slot._id)}
-                            className={`p-4 border rounded-xl flex flex-col items-start transition-all text-left w-full ${
-                              isFull
-                                ? 'bg-gray-50 border-gray-200 opacity-50 cursor-not-allowed'
-                                : isSelected
-                                ? 'bg-indigo-50 border-indigo-500 ring-2 ring-indigo-100'
-                                : 'border-gray-200 hover:bg-gray-50/50'
-                            }`}
-                          >
-                            <span className="text-sm font-bold text-gray-900">
-                              {new Date(slot.date).toLocaleDateString(undefined, {
-                                weekday: 'long',
-                                month: 'short',
-                                day: 'numeric',
-                              })}
-                            </span>
-                            <span className="text-xs font-semibold text-gray-500 mt-1">{slot.time}</span>
-                            <span className="text-[10px] text-gray-400 mt-2">
-                              {slot.bookedCount} / {slot.capacity} Seats Booked
-                            </span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  )}
+                    const regDate = student?.createdAt ? new Date(student.createdAt) : today;
+                    regDate.setHours(0, 0, 0, 0);
+
+                    const filtered = slots?.filter((slot) => {
+                      const slotDate = new Date(slot.date);
+                      slotDate.setHours(0, 0, 0, 0);
+                      return slotDate >= today || slotDate.getTime() === regDate.getTime();
+                    }) || [];
+
+                    if (isSlotsLoading) {
+                      return (
+                        <div className="animate-pulse space-y-2">
+                          <div className="h-10 bg-gray-150 rounded"></div>
+                          <div className="h-10 bg-gray-150 rounded"></div>
+                        </div>
+                      );
+                    }
+
+                    if (filtered.length === 0) {
+                      return <p className="text-sm text-gray-400 italic">No available exam slots scheduled after today.</p>;
+                    }
+
+                    return (
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        {filtered.map((slot) => {
+                          const isSelected = selectedSlot === slot._id;
+                          const isFull = slot.bookedCount >= slot.capacity;
+
+                          return (
+                            <button
+                              key={slot._id}
+                              disabled={isFull || bookingMutation.isPending}
+                              onClick={() => setSelectedSlot(slot._id)}
+                              className={`p-4 border rounded-xl flex flex-col items-start transition-all text-left w-full ${
+                                isFull
+                                  ? 'bg-gray-50 border-gray-200 opacity-50 cursor-not-allowed'
+                                  : isSelected
+                                  ? 'bg-indigo-50 border-indigo-500 ring-2 ring-indigo-100'
+                                  : 'border-gray-200 hover:bg-gray-50/50'
+                              }`}
+                            >
+                              <span className="text-sm font-bold text-gray-900">
+                                {new Date(slot.date).toLocaleDateString(undefined, {
+                                  weekday: 'long',
+                                  month: 'short',
+                                  day: 'numeric',
+                                })}
+                              </span>
+                              <span className="text-xs font-semibold text-gray-500 mt-1">{slot.time}</span>
+                              <span className="text-[10px] text-gray-400 mt-2">
+                                {slot.bookedCount} / {slot.capacity} Seats Booked
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    );
+                  })()}
 
                   <button
                     onClick={handleBookSlot}

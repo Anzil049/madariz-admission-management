@@ -71,46 +71,25 @@ export class AuthService implements OnModuleInit {
   }
 
   async refresh(refreshToken: string): Promise<{ accessToken: string; refreshToken: string }> {
+    if (!refreshToken) {
+      throw new UnauthorizedException('Refresh token is missing');
+    }
+
+    let payload: any;
     try {
-      const payload = this.jwtService.verify(refreshToken, {
+      payload = this.jwtService.verify(refreshToken, {
         secret: process.env.JWT_REFRESH_SECRET || 'super-secret-refresh-key',
       });
-
-      const user = await this.userRepository.findById(payload.sub);
-      if (!user) {
-        throw new UnauthorizedException('User not found');
-      }
-
-      // Fetch user with hashed refresh token selected
-      const dbUser = await this.userRepository.findByEmail(user.email, false);
-      // Wait, Mongoose select: false on hashedRefreshToken? Yes. We can manually select it if needed.
-      // Let's modify our findByEmail query or findById to retrieve hashedRefreshToken.
-      // Wait! In the schema, we didn't specify select: false for hashedRefreshToken. We only specified select: false for password.
-      // Ah! In user.schema.ts we had:
-      // @Prop({ select: false }) hashedRefreshToken?: string;
-      // Since it is select: false, we need to explicitly query it.
-      // Let's check how we can fetch it. In UserRepository, we can write a dedicated method or update the existing.
-      // Let's see: We can add a method findWithRefreshToken(id: string) to UserRepository, or we can query it directly in the repository.
-      // Let's call the repository method to verify the refresh token.
-      
-      const userWithRefreshToken = await this.userRepository.findById(payload.sub);
-      // Wait! Since it is select: false, calling findById won't include it.
-      // Let's add a select('+hashedRefreshToken') in our repository call!
-      // Let's do that. We will define a userRepository method for it or just let the repository handle verification.
-      // Let's add the method to UserRepository later or write a check. Wait! I can write `userModel.findById(id).select('+hashedRefreshToken')` in UserRepository!
-      // Let's check what UserRepository has. It currently has findById.
-      // Let's write the service to assume UserRepository has `findWithRefreshToken(id: string)`.
-      // Let's design `findWithRefreshToken` in UserRepository. Yes, we will modify UserRepository to add this method.
-      
-      // Let's check if we can write a clean comparison:
-      // const isTokenMatch = await bcrypt.compare(refreshToken, dbUser.hashedRefreshToken);
-      
-      // Wait! Let's write the complete service code first:
-      
-      return this.executeRefresh(payload.sub, refreshToken);
     } catch (e) {
       throw new UnauthorizedException('Invalid refresh token');
     }
+
+    const user = await this.userRepository.findById(payload.sub);
+    if (!user) {
+      throw new UnauthorizedException('User no longer exists');
+    }
+
+    return this.executeRefresh(payload.sub, refreshToken);
   }
 
   private async executeRefresh(userId: string, token: string) {
