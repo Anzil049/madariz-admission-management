@@ -9,7 +9,7 @@ export interface User {
 }
 
 export const authService = {
-  async register(input: RegisterInput): Promise<{ message: string; userId: string }> {
+  async register(input: Omit<RegisterInput, 'confirmPassword'>): Promise<{ message: string; userId: string }> {
     const response = await apiClient.post('/auth/register', input);
     return response.data;
   },
