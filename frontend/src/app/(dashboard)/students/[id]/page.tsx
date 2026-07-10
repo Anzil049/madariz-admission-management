@@ -219,12 +219,12 @@ export default function StudentDetailsPage() {
           <div className="absolute left-10 right-10 top-5 h-0.5 bg-gray-200 z-0" />
           <div
             className="absolute left-10 top-5 h-0.5 bg-indigo-600 z-0 transition-all duration-300"
-            style={{ width: `${(currentStepIndex / (STEPS.length - 1)) * 85}%` }}
+            style={{ width: `calc(${(currentStepIndex / (STEPS.length - 1)) * 100}% - ${(5 * (currentStepIndex / (STEPS.length - 1)))}rem)` }}
           />
 
           {STEPS.map((step, idx) => {
-            const isCompleted = idx < currentStepIndex;
-            const isActive = idx === currentStepIndex;
+            const isCompleted = idx < currentStepIndex || (idx === 4 && student.status === 'admission_completed');
+            const isActive = idx === currentStepIndex && student.status !== 'admission_completed';
             const isPending = idx > currentStepIndex;
 
             return (
