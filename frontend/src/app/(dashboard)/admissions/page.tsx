@@ -98,7 +98,7 @@ export default function AdmissionsPage() {
   if (isLoading) {
     return (
       <div className="flex justify-center items-center h-64">
-        <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-indigo-600"></div>
+        <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-blue-600"></div>
       </div>
     );
   }
@@ -146,7 +146,7 @@ export default function AdmissionsPage() {
               onClick={() => setFilter(tab.id)}
               className={`flex-shrink-0 px-3 md:px-0 py-2.5 md:py-0 md:pb-3 rounded-lg md:rounded-none transition-all ${
                 isActive
-                  ? 'bg-white md:bg-transparent text-indigo-700 md:text-indigo-600 md:border-b-2 md:border-indigo-600 shadow-sm md:shadow-none'
+                  ? 'bg-white md:bg-transparent text-blue-700 md:text-blue-600 md:border-b-2 md:border-blue-600 shadow-sm md:shadow-none'
                   : 'text-gray-500 hover:text-gray-900 md:hover:text-gray-900'
               }`}
             >
@@ -196,7 +196,7 @@ export default function AdmissionsPage() {
                       <td className="px-6 py-4 font-mono font-bold">
                         {app.examScore !== undefined ? `${app.examScore} / 100` : '-'}
                       </td>
-                      <td className="px-6 py-4 font-semibold text-indigo-950">
+                      <td className="px-6 py-4 font-semibold text-blue-950">
                         {app.assignedCourse || '-'}
                       </td>
                       <td className="px-6 py-4 text-right space-x-2">
@@ -206,7 +206,7 @@ export default function AdmissionsPage() {
                               setActiveStudentId(app._id);
                               setModalType('score');
                             }}
-                            className="inline-flex items-center space-x-1 text-xs font-semibold text-indigo-600 hover:text-indigo-900 bg-indigo-50 border border-indigo-100 px-2.5 py-1.5 rounded"
+                            className="inline-flex items-center space-x-1 text-xs font-semibold text-blue-600 hover:text-blue-900 bg-blue-50 border border-blue-100 px-2.5 py-1.5 rounded"
                           >
                             <ClipboardEdit className="h-3.5 w-3.5" />
                             <span>Update Score</span>
@@ -268,7 +268,7 @@ export default function AdmissionsPage() {
                     </div>
                     <div>
                       <span className="text-gray-400 block uppercase font-semibold text-[9px]">Assigned Course</span>
-                      <span className="font-semibold text-indigo-950 mt-0.5 block">
+                      <span className="font-semibold text-blue-950 mt-0.5 block">
                         {app.assignedCourse || '-'}
                       </span>
                     </div>
@@ -281,7 +281,7 @@ export default function AdmissionsPage() {
                           setActiveStudentId(app._id);
                           setModalType('score');
                         }}
-                        className="w-full text-center inline-flex justify-center items-center space-x-1 text-xs font-semibold py-2 rounded-lg text-indigo-600 hover:text-indigo-900 bg-indigo-50 border border-indigo-100"
+                        className="w-full text-center inline-flex justify-center items-center space-x-1 text-xs font-semibold py-2 rounded-lg text-blue-600 hover:text-blue-900 bg-blue-50 border border-blue-100"
                       >
                         <ClipboardEdit className="h-3.5 w-3.5" />
                         <span>Update Score</span>
@@ -329,7 +329,7 @@ export default function AdmissionsPage() {
                   id="isAbsent"
                   checked={isAbsent}
                   onChange={(e) => setIsAbsent(e.target.checked)}
-                  className="rounded text-indigo-600 focus:ring-indigo-500 h-4 w-4"
+                  className="rounded text-blue-600 focus:ring-blue-500 h-4 w-4"
                 />
                 <label htmlFor="isAbsent" className="text-xs font-semibold text-gray-700 select-none cursor-pointer">
                   Student was absent from the exam
@@ -347,7 +347,7 @@ export default function AdmissionsPage() {
                     placeholder="e.g. 85"
                     value={inputScore}
                     onChange={(e) => setInputScore(e.target.value === '' ? '' : Number(e.target.value))}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-200"
+                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-200"
                   />
                 </div>
               )}
@@ -363,7 +363,7 @@ export default function AdmissionsPage() {
                 <button
                   type="submit"
                   disabled={scoreMutation.isPending}
-                  className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-sm font-semibold disabled:bg-indigo-400"
+                  className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-semibold disabled:bg-blue-400"
                 >
                   {scoreMutation.isPending ? 'Saving...' : 'Save Marks'}
                 </button>
@@ -385,7 +385,7 @@ export default function AdmissionsPage() {
                 <select
                   value={selectedCourse}
                   onChange={(e) => setSelectedCourse(e.target.value)}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-200"
+                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-200"
                 >
                   <option value="Grade 1">Grade 1</option>
                   <option value="Grade 2">Grade 2</option>

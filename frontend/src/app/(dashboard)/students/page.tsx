@@ -35,7 +35,7 @@ export default function StudentListPage() {
   if (isLoading) {
     return (
       <div className="flex justify-center items-center h-64">
-        <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-indigo-600"></div>
+        <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-blue-600"></div>
       </div>
     );
   }
@@ -58,7 +58,7 @@ export default function StudentListPage() {
         </div>
         <Link
           href="/students/create"
-          className="flex items-center space-x-1.5 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-sm font-semibold transition-colors shadow-sm"
+          className="flex items-center space-x-1.5 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-semibold transition-colors shadow-sm"
         >
           <Plus className="h-4 w-4" />
           <span>New Application</span>
@@ -72,7 +72,7 @@ export default function StudentListPage() {
               <span className="text-xs font-bold text-gray-500 uppercase tracking-wider block">Total Applications</span>
               <span className="text-2xl font-extrabold text-gray-950 mt-1 block">{students.length}</span>
             </div>
-            <div className="p-3 bg-indigo-50 text-indigo-700 rounded-xl">
+            <div className="p-3 bg-blue-50 text-blue-700 rounded-xl">
               <FileSpreadsheetIcon className="h-6 w-6" />
             </div>
           </div>
@@ -112,7 +112,7 @@ export default function StudentListPage() {
           </p>
           <Link
             href="/students/create"
-            className="inline-block mt-4 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-lg transition-colors"
+            className="inline-block mt-4 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-lg transition-colors"
           >
             Create First Application
           </Link>
@@ -174,7 +174,7 @@ export default function StudentListPage() {
                           href={`/students/${student._id}`}
                           className={`inline-flex items-center space-x-1 text-xs font-semibold px-2.5 py-1 rounded border ${
                             student.status === 'created'
-                              ? 'text-indigo-600 hover:text-indigo-900 bg-indigo-50 border-indigo-100'
+                              ? 'text-blue-600 hover:text-blue-900 bg-blue-50 border-blue-100'
                               : 'text-gray-600 hover:text-gray-900 bg-gray-50 border-gray-200'
                           }`}
                         >
@@ -273,7 +273,7 @@ export default function StudentListPage() {
                       href={`/students/${student._id}`}
                       className={`flex-1 text-center inline-flex justify-center items-center space-x-1 text-xs font-semibold py-2 rounded-lg border ${
                         student.status === 'created'
-                          ? 'text-indigo-600 hover:text-indigo-900 bg-indigo-50 border-indigo-100'
+                          ? 'text-blue-600 hover:text-blue-900 bg-blue-50 border-blue-100'
                           : 'text-gray-600 hover:text-gray-900 bg-gray-50 border-gray-200'
                       }`}
                     >

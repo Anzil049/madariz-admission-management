@@ -109,7 +109,7 @@ export default function StudentDetailsPage() {
   if (isStudentLoading) {
     return (
       <div className="flex justify-center items-center h-64">
-        <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-indigo-600"></div>
+        <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-blue-600"></div>
       </div>
     );
   }
@@ -218,7 +218,7 @@ export default function StudentDetailsPage() {
           {/* Connecting Line (Horizontal) */}
           <div className="absolute left-10 right-10 top-5 h-0.5 bg-gray-200 z-0" />
           <div
-            className="absolute left-10 top-5 h-0.5 bg-indigo-600 z-0 transition-all duration-300"
+            className="absolute left-10 top-5 h-0.5 bg-blue-600 z-0 transition-all duration-300"
             style={{ width: `calc(${(currentStepIndex / (STEPS.length - 1)) * 100}% - ${(5 * (currentStepIndex / (STEPS.length - 1)))}rem)` }}
           />
 
@@ -234,7 +234,7 @@ export default function StudentDetailsPage() {
                     isCompleted
                       ? 'bg-green-600 border-green-600 text-white'
                       : isActive
-                      ? 'bg-indigo-600 border-indigo-600 text-white ring-4 ring-indigo-100'
+                      ? 'bg-blue-600 border-blue-600 text-white ring-4 ring-blue-100'
                       : 'bg-white border-gray-300 text-gray-400'
                   }`}
                 >
@@ -242,7 +242,7 @@ export default function StudentDetailsPage() {
                 </div>
                 <span
                   className={`mt-2 text-xs font-semibold ${
-                    isActive ? 'text-indigo-600' : isCompleted ? 'text-green-600' : 'text-gray-400'
+                    isActive ? 'text-blue-600' : isCompleted ? 'text-green-600' : 'text-gray-400'
                   }`}
                 >
                   {step.label}
@@ -261,7 +261,7 @@ export default function StudentDetailsPage() {
             onClick={() => setActiveTab('details')}
             className={`flex items-center rounded-lg text-xs lg:text-sm font-bold transition-all duration-200 justify-center lg:justify-start px-3 lg:px-4 py-2.5 lg:py-3 space-x-2 flex-1 lg:flex-none ${
               activeTab === 'details'
-                ? 'bg-white lg:bg-indigo-50 text-indigo-700 shadow-sm lg:shadow-none border border-gray-200 lg:border-transparent'
+                ? 'bg-white lg:bg-blue-50 text-blue-700 shadow-sm lg:shadow-none border border-gray-200 lg:border-transparent'
                 : 'text-gray-500 hover:text-gray-800 lg:text-gray-600 lg:hover:bg-gray-50'
             }`}
           >
@@ -272,7 +272,7 @@ export default function StudentDetailsPage() {
             onClick={() => setActiveTab('payment')}
             className={`flex items-center rounded-lg text-xs lg:text-sm font-bold transition-all duration-200 justify-center lg:justify-start px-3 lg:px-4 py-2.5 lg:py-3 space-x-2 flex-1 lg:flex-none ${
               activeTab === 'payment'
-                ? 'bg-white lg:bg-indigo-50 text-indigo-700 shadow-sm lg:shadow-none border border-gray-200 lg:border-transparent'
+                ? 'bg-white lg:bg-blue-50 text-blue-700 shadow-sm lg:shadow-none border border-gray-200 lg:border-transparent'
                 : 'text-gray-500 hover:text-gray-800 lg:text-gray-600 lg:hover:bg-gray-50'
             }`}
           >
@@ -290,7 +290,7 @@ export default function StudentDetailsPage() {
             onClick={() => setActiveTab('slot')}
             className={`flex items-center rounded-lg text-xs lg:text-sm font-bold transition-all duration-200 justify-center lg:justify-start px-3 lg:px-4 py-2.5 lg:py-3 space-x-2 flex-1 lg:flex-none ${
               activeTab === 'slot'
-                ? 'bg-white lg:bg-indigo-50 text-indigo-700 shadow-sm lg:shadow-none border border-gray-200 lg:border-transparent'
+                ? 'bg-white lg:bg-blue-50 text-blue-700 shadow-sm lg:shadow-none border border-gray-200 lg:border-transparent'
                 : 'text-gray-500 hover:text-gray-800 lg:text-gray-600 lg:hover:bg-gray-50'
             }`}
           >
@@ -299,7 +299,7 @@ export default function StudentDetailsPage() {
               <span>Exam Slot<span className="hidden lg:inline"> Booking</span></span>
             </div>
             {student.examSlotId && (
-              <span className="bg-indigo-100 text-indigo-800 text-[9px] lg:text-[10px] px-1.5 py-0.5 rounded font-black uppercase tracking-wider flex-shrink-0">
+              <span className="bg-blue-100 text-blue-800 text-[9px] lg:text-[10px] px-1.5 py-0.5 rounded font-black uppercase tracking-wider flex-shrink-0">
                 Booked
               </span>
             )}
@@ -313,10 +313,10 @@ export default function StudentDetailsPage() {
               <h3 className="text-lg font-bold text-gray-900 mb-4">Application Details</h3>
 
               {student.status !== 'created' && student.status !== 'fee_paid' && student.status !== 'slot_booked' && (
-                <div className="bg-indigo-50/50 border border-indigo-100 rounded-xl p-5 mb-6">
-                  <h4 className="text-indigo-950 font-bold text-sm uppercase tracking-wide">Admission Test Result</h4>
+                <div className="bg-blue-50/50 border border-blue-100 rounded-xl p-5 mb-6">
+                  <h4 className="text-blue-950 font-bold text-sm uppercase tracking-wide">Admission Test Result</h4>
                   <div className="mt-3 flex flex-wrap gap-4 text-sm">
-                    <div className="bg-white border border-indigo-50 px-4 py-2 rounded-lg flex-1 min-w-[120px]">
+                    <div className="bg-white border border-blue-50 px-4 py-2 rounded-lg flex-1 min-w-[120px]">
                       <span className="text-xs text-gray-500 block">Attendance</span>
                       <span className={`font-bold mt-1 block uppercase ${student.isAbsent ? 'text-red-600' : 'text-green-600'}`}>
                         {student.isAbsent ? 'Absent' : 'Present'}
@@ -324,7 +324,7 @@ export default function StudentDetailsPage() {
                     </div>
 
                     {!student.isAbsent && student.examScore !== undefined && (
-                      <div className="bg-white border border-indigo-50 px-4 py-2 rounded-lg flex-1 min-w-[120px]">
+                      <div className="bg-white border border-blue-50 px-4 py-2 rounded-lg flex-1 min-w-[120px]">
                         <span className="text-xs text-gray-500 block">Test Score</span>
                         <span className="font-bold text-gray-950 mt-1 block">
                           {student.examScore} / 100
@@ -333,9 +333,9 @@ export default function StudentDetailsPage() {
                     )}
 
                     {student.assignedCourse && (
-                      <div className="bg-white border border-indigo-50 px-4 py-2 rounded-lg flex-1 min-w-[120px]">
+                      <div className="bg-white border border-blue-50 px-4 py-2 rounded-lg flex-1 min-w-[120px]">
                         <span className="text-xs text-gray-500 block">Assigned Grade</span>
-                        <span className="font-bold text-indigo-700 mt-1 block">
+                        <span className="font-bold text-blue-700 mt-1 block">
                           {student.assignedCourse}
                         </span>
                       </div>
@@ -358,13 +358,13 @@ export default function StudentDetailsPage() {
 
               {student.status === 'created' ? (
                 <div className="space-y-4 max-w-md">
-                  <div className="bg-indigo-50 border border-indigo-100 rounded-xl p-5">
-                    <h4 className="text-indigo-950 font-bold text-sm">Summary of Charges</h4>
-                    <div className="flex justify-between items-center mt-3 text-sm border-b border-indigo-100 pb-2">
-                      <span className="text-indigo-700">Admission Fee (Parent Register)</span>
-                      <span className="font-semibold text-indigo-950">375.00 SAR</span>
+                  <div className="bg-blue-50 border border-blue-100 rounded-xl p-5">
+                    <h4 className="text-blue-950 font-bold text-sm">Summary of Charges</h4>
+                    <div className="flex justify-between items-center mt-3 text-sm border-b border-blue-100 pb-2">
+                      <span className="text-blue-700">Admission Fee (Parent Register)</span>
+                      <span className="font-semibold text-blue-950">375.00 SAR</span>
                     </div>
-                    <div className="flex justify-between items-center mt-2 text-base font-bold text-indigo-950">
+                    <div className="flex justify-between items-center mt-2 text-base font-bold text-blue-950">
                       <span>Total Amount Due</span>
                       <span>375.00 SAR</span>
                     </div>
@@ -459,7 +459,7 @@ export default function StudentDetailsPage() {
                                 isFull
                                   ? 'bg-gray-50 border-gray-200 opacity-50 cursor-not-allowed'
                                   : isSelected
-                                  ? 'bg-indigo-50 border-indigo-500 ring-2 ring-indigo-100'
+                                  ? 'bg-blue-50 border-blue-500 ring-2 ring-blue-100'
                                   : 'border-gray-200 hover:bg-gray-50/50'
                               }`}
                             >
@@ -484,16 +484,16 @@ export default function StudentDetailsPage() {
                   <button
                     onClick={handleBookSlot}
                     disabled={!selectedSlot || bookingMutation.isPending}
-                    className="w-full md:w-auto mt-4 px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg transition-colors focus:outline-none disabled:bg-indigo-400 disabled:cursor-not-allowed"
+                    className="w-full md:w-auto mt-4 px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition-colors focus:outline-none disabled:bg-blue-400 disabled:cursor-not-allowed"
                   >
                     {bookingMutation.isPending ? 'Booking...' : 'Confirm Slot Booking'}
                   </button>
                 </div>
               ) : (
-                <div className="flex flex-col items-center justify-center p-8 bg-indigo-50/50 rounded-2xl border border-indigo-100 text-center max-w-md mx-auto">
-                  <Calendar className="h-12 w-12 text-indigo-600 mb-3" />
-                  <h4 className="text-lg font-bold text-indigo-900">Exam Slot Confirmed</h4>
-                  <p className="text-sm text-indigo-700 mt-1">
+                <div className="flex flex-col items-center justify-center p-8 bg-blue-50/50 rounded-2xl border border-blue-100 text-center max-w-md mx-auto">
+                  <Calendar className="h-12 w-12 text-blue-600 mb-3" />
+                  <h4 className="text-lg font-bold text-blue-900">Exam Slot Confirmed</h4>
+                  <p className="text-sm text-blue-700 mt-1">
                     An entrance exam slot has been successfully booked for this student application.
                   </p>
                   
@@ -503,14 +503,14 @@ export default function StudentDetailsPage() {
                       <p className="text-base font-extrabold text-red-700 mt-1 uppercase">Absent</p>
                     </div>
                   ) : student.examScore !== undefined ? (
-                    <div className="mt-4 p-3 bg-white border border-indigo-100 rounded-xl w-full">
+                    <div className="mt-4 p-3 bg-white border border-blue-100 rounded-xl w-full">
                       <span className="text-xs text-gray-500">Entrance Exam Mark</span>
-                      <p className="text-lg font-extrabold text-indigo-950 mt-1">{student.examScore} / 100</p>
+                      <p className="text-lg font-extrabold text-blue-950 mt-1">{student.examScore} / 100</p>
                     </div>
                   ) : null}
 
                   {student.assignedCourse && (
-                    <div className="mt-2 p-3 bg-white border border-indigo-100 rounded-xl w-full">
+                    <div className="mt-2 p-3 bg-white border border-blue-100 rounded-xl w-full">
                       <span className="text-xs text-gray-500">Assigned Grade</span>
                       <p className="text-lg font-extrabold text-emerald-700 mt-1">{student.assignedCourse}</p>
                     </div>
@@ -552,7 +552,7 @@ export default function StudentDetailsPage() {
             {/* Modal Body / Payment Tabs */}
             <div className="flex-1 bg-[#1c2331] p-6 overflow-y-auto space-y-4">
               <div className="text-center space-y-1.5 mb-4">
-                <div className="bg-[#2b3548] text-indigo-300 border border-[#37455d] text-[10px] py-1 px-3.5 rounded-full inline-block font-extrabold uppercase tracking-widest animate-pulse">
+                <div className="bg-[#2b3548] text-blue-300 border border-[#37455d] text-[10px] py-1 px-3.5 rounded-full inline-block font-extrabold uppercase tracking-widest animate-pulse">
                   Razorpay Sandbox Active
                 </div>
                 <h5 className="text-xs font-bold text-gray-250">Select Test Payment Mode</h5>

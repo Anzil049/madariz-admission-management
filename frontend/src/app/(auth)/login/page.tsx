@@ -57,14 +57,14 @@ export default function LoginPage() {
             <h2 className="text-center text-2xl font-black text-gray-900 tracking-tight">
               MADARIZ
             </h2>
-            <span className="text-[10px] uppercase font-bold text-indigo-600 tracking-widest mt-0.5">International School, KSA</span>
+            <span className="text-[10px] uppercase font-bold text-blue-600 tracking-widest mt-0.5">International School, KSA</span>
           </div>
           <h3 className="text-center text-lg font-bold text-gray-700 tracking-tight">
             Admission & ERP Portal
           </h3>
           <p className="mt-2 text-center text-sm text-gray-600">
             Or{' '}
-            <Link href="/register" className="font-medium text-indigo-600 hover:text-indigo-500">
+            <Link href="/register" className="font-medium text-blue-600 hover:text-blue-500">
               create a parent account
             </Link>
           </p>
@@ -99,7 +99,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="group relative w-full flex justify-center py-2.5 px-4 border border-transparent text-sm font-semibold rounded-lg text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors disabled:bg-indigo-400 disabled:cursor-not-allowed"
+              className="group relative w-full flex justify-center py-2.5 px-4 border border-transparent text-sm font-semibold rounded-lg text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors disabled:bg-blue-400 disabled:cursor-not-allowed"
             >
               {isSubmitting ? 'Signing in...' : 'Sign In'}
             </button>

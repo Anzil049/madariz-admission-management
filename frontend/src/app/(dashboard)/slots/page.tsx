@@ -53,7 +53,7 @@ export default function SlotManagementPage() {
   if (isLoading) {
     return (
       <div className="flex justify-center items-center h-64">
-        <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-indigo-600"></div>
+        <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-blue-600"></div>
       </div>
     );
   }
@@ -76,7 +76,7 @@ export default function SlotManagementPage() {
         </div>
         <button
           onClick={() => setShowForm(!showForm)}
-          className="flex items-center space-x-1.5 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-sm font-semibold transition-colors shadow-sm focus:outline-none"
+          className="flex items-center space-x-1.5 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-semibold transition-colors shadow-sm focus:outline-none"
         >
           <Plus className="h-4 w-4" />
           <span>{showForm ? 'Cancel' : 'Create Slot'}</span>
@@ -96,7 +96,7 @@ export default function SlotManagementPage() {
                 min={getTodayString()}
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-200 focus:border-indigo-500"
+                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-200 focus:border-blue-500"
               />
             </div>
 
@@ -106,7 +106,7 @@ export default function SlotManagementPage() {
                 required
                 value={time}
                 onChange={(e) => setTime(e.target.value)}
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-200 focus:border-indigo-500"
+                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-200 focus:border-blue-500"
               >
                 <option value="10:00 AM">10:00 AM</option>
                 <option value="12:00 PM">12:00 PM</option>
@@ -123,14 +123,14 @@ export default function SlotManagementPage() {
                 required
                 value={capacity}
                 onChange={(e) => setCapacity(Number(e.target.value))}
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-200 focus:border-indigo-500"
+                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-200 focus:border-blue-500"
               />
             </div>
 
             <button
               type="submit"
               disabled={createSlotMutation.isPending}
-              className="w-full py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg transition-colors focus:outline-none disabled:bg-indigo-400"
+              className="w-full py-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition-colors focus:outline-none disabled:bg-blue-400"
             >
               {createSlotMutation.isPending ? 'Saving...' : 'Save Exam Slot'}
             </button>
@@ -155,7 +155,7 @@ export default function SlotManagementPage() {
             return (
               <div key={slot._id} className="bg-white border border-gray-200 rounded-2xl p-5 shadow-sm space-y-4">
                 <div className="flex justify-between items-start">
-                  <div className="flex items-center space-x-2 text-indigo-600">
+                  <div className="flex items-center space-x-2 text-blue-600">
                     <Calendar className="h-5 w-5" />
                     <span className="text-sm font-bold">
                       {new Date(slot.date).toLocaleDateString(undefined, {

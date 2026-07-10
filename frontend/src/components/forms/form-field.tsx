@@ -43,7 +43,7 @@ export const FormField: React.FC<FormFieldProps> = ({
           className={`w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 transition-all ${
             error
               ? 'border-red-500 focus:ring-red-200 dark:focus:ring-red-900/30'
-              : 'border-gray-300 dark:border-gray-750 focus:ring-indigo-200 focus:border-indigo-500'
+              : 'border-gray-300 dark:border-gray-750 focus:ring-blue-200 focus:border-blue-500'
           } disabled:bg-gray-100 disabled:cursor-not-allowed ${
             isPassword ? 'pr-10' : ''
           }`}

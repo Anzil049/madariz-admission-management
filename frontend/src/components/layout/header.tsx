@@ -33,9 +33,9 @@ export const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
         <img src="/logo.png" alt="Madariz Logo" className="h-9 w-auto object-contain" />
         <div className="flex flex-col">
           <span className="text-sm font-black text-gray-950 leading-tight">MADARIZ</span>
-          <span className="text-[9px] uppercase font-bold text-indigo-700 tracking-wider">International School</span>
+          <span className="text-[9px] uppercase font-bold text-blue-700 tracking-wider">International School</span>
         </div>
-        <span className="hidden sm:inline-block bg-indigo-50 text-indigo-700 text-[10px] px-2 py-0.5 rounded font-bold uppercase tracking-wide">
+        <span className="hidden sm:inline-block bg-blue-50 text-blue-700 text-[10px] px-2 py-0.5 rounded font-bold uppercase tracking-wide">
           Al Khobar, KSA
         </span>
       </div>

@@ -20,16 +20,16 @@ export default function HomePage() {
           <img src="/logo.png" alt="Madariz Logo" className="h-10 w-auto object-contain" />
           <div className="flex flex-col">
             <span className="text-base font-black text-gray-950 leading-tight tracking-tight">MADARIZ</span>
-            <span className="text-[9px] uppercase font-bold text-indigo-700 tracking-wider">International School</span>
+            <span className="text-[9px] uppercase font-bold text-blue-700 tracking-wider">International School</span>
           </div>
         </div>
         <div className="flex items-center space-x-4">
           {isLoading ? (
-            <div className="h-5 w-5 animate-spin rounded-full border-t-2 border-b-2 border-indigo-600"></div>
+            <div className="h-5 w-5 animate-spin rounded-full border-t-2 border-b-2 border-blue-600"></div>
           ) : isAuthenticated && user ? (
             <Link
               href={user.role === 'admission_team' ? '/admissions' : '/students'}
-              className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-sm font-semibold transition-all shadow-sm flex items-center space-x-1.5"
+              className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-semibold transition-all shadow-sm flex items-center space-x-1.5"
             >
               <span>Go to Portal</span>
               <ArrowRight className="h-4 w-4" />
@@ -41,7 +41,7 @@ export default function HomePage() {
               </Link>
               <Link
                 href="/register"
-                className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-sm font-semibold transition-all shadow-sm"
+                className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-semibold transition-all shadow-sm"
               >
                 Register
               </Link>
@@ -53,13 +53,13 @@ export default function HomePage() {
       {/* Hero Section */}
       <section className="flex-1 py-16 px-6 md:px-12 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         <div className="lg:col-span-7 space-y-6">
-          <div className="inline-flex items-center space-x-2 bg-indigo-50 border border-indigo-100 rounded-full px-3 py-1 text-indigo-700 text-xs font-bold uppercase tracking-wider">
+          <div className="inline-flex items-center space-x-2 bg-blue-50 border border-blue-100 rounded-full px-3 py-1 text-blue-700 text-xs font-bold uppercase tracking-wider">
             
             <span>Admissions Open for Term 2026/2027</span>
           </div>
           <h1 className="text-4xl md:text-5xl font-black text-gray-950 tracking-tight leading-tight">
             Empowering Leaders, <br />
-            <span className="text-indigo-600">Fostering Innovation.</span>
+            <span className="text-blue-600">Fostering Innovation.</span>
           </h1>
           <p className="text-base text-gray-600 leading-relaxed max-w-xl">
             Discover a world-class CBSE education at Madariz International School (Al Khobar, Saudi Arabia) dedicated to academic rigor, practical knowledge, and building critical thinking skills for the global citizens of tomorrow.
@@ -68,7 +68,7 @@ export default function HomePage() {
           <div className="flex flex-wrap gap-4 pt-2">
             <Link
               href={isAuthenticated ? (user?.role === 'admission_team' ? '/admissions' : '/students') : '/register'}
-              className="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold text-sm shadow-lg hover:shadow-indigo-200/50 hover:translate-y-[-1px] transition-all flex items-center space-x-2"
+              className="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold text-sm shadow-lg hover:shadow-blue-200/50 hover:translate-y-[-1px] transition-all flex items-center space-x-2"
             >
               <span>Apply for Admission</span>
               <ArrowRight className="h-4 w-4" />
@@ -84,14 +84,14 @@ export default function HomePage() {
 
         {/* Hero Features Card */}
         <div className="lg:col-span-5 bg-white border border-gray-200 p-8 rounded-3xl shadow-lg relative overflow-hidden">
-          <div className="absolute top-0 right-0 bg-indigo-600 text-white text-[10px] font-black uppercase tracking-widest px-4 py-1.5 rounded-bl-2xl">
+          <div className="absolute top-0 right-0 bg-blue-600 text-white text-[10px] font-black uppercase tracking-widest px-4 py-1.5 rounded-bl-2xl">
             Saudi Arabia
           </div>
           <h3 className="text-lg font-bold text-gray-900 mb-6">Our Core Pillars</h3>
           
           <div className="space-y-6">
             <div className="flex items-start space-x-4">
-              <div className="p-2.5 bg-indigo-50 text-indigo-700 rounded-xl flex-shrink-0">
+              <div className="p-2.5 bg-blue-50 text-blue-700 rounded-xl flex-shrink-0">
                 <BookOpen className="h-5 w-5" />
               </div>
               <div>
@@ -103,7 +103,7 @@ export default function HomePage() {
             </div>
 
             <div className="flex items-start space-x-4">
-              <div className="p-2.5 bg-indigo-50 text-indigo-700 rounded-xl flex-shrink-0">
+              <div className="p-2.5 bg-blue-50 text-blue-700 rounded-xl flex-shrink-0">
                 <Compass className="h-5 w-5" />
               </div>
               <div>
@@ -115,7 +115,7 @@ export default function HomePage() {
             </div>
 
             <div className="flex items-start space-x-4">
-              <div className="p-2.5 bg-indigo-50 text-indigo-700 rounded-xl flex-shrink-0">
+              <div className="p-2.5 bg-blue-50 text-blue-700 rounded-xl flex-shrink-0">
                 <GraduationCap className="h-5 w-5" />
               </div>
               <div>
@@ -141,7 +141,7 @@ export default function HomePage() {
 
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
             <div className="bg-slate-50 border border-gray-205 p-6 rounded-2xl relative">
-              <span className="absolute top-4 right-4 text-3xl font-black text-indigo-100 select-none">01</span>
+              <span className="absolute top-4 right-4 text-3xl font-black text-blue-100 select-none">01</span>
               <h4 className="text-sm font-bold text-gray-950 mt-4">1. Register Profile</h4>
               <p className="text-xs text-gray-500 mt-2 leading-relaxed">
                 Create your Parent account in our ERP Portal to unlock applications.
@@ -149,7 +149,7 @@ export default function HomePage() {
             </div>
 
             <div className="bg-slate-50 border border-gray-205 p-6 rounded-2xl relative">
-              <span className="absolute top-4 right-4 text-3xl font-black text-indigo-100 select-none">02</span>
+              <span className="absolute top-4 right-4 text-3xl font-black text-blue-100 select-none">02</span>
               <h4 className="text-sm font-bold text-gray-950 mt-4">2. Enter Details</h4>
               <p className="text-xs text-gray-500 mt-2 leading-relaxed">
                 Fill out student particulars including past academic school history.
@@ -157,7 +157,7 @@ export default function HomePage() {
             </div>
 
             <div className="bg-slate-50 border border-gray-205 p-6 rounded-2xl relative">
-              <span className="absolute top-4 right-4 text-3xl font-black text-indigo-100 select-none">03</span>
+              <span className="absolute top-4 right-4 text-3xl font-black text-blue-100 select-none">03</span>
               <h4 className="text-sm font-bold text-gray-950 mt-4">3. Book Exam Slot</h4>
               <p className="text-xs text-gray-500 mt-2 leading-relaxed">
                 Process mock fees and schedule a slot for the child's entrance exam.
@@ -165,7 +165,7 @@ export default function HomePage() {
             </div>
 
             <div className="bg-slate-50 border border-gray-205 p-6 rounded-2xl relative">
-              <span className="absolute top-4 right-4 text-3xl font-black text-indigo-100 select-none">04</span>
+              <span className="absolute top-4 right-4 text-3xl font-black text-blue-100 select-none">04</span>
               <h4 className="text-sm font-bold text-gray-950 mt-4">4. Get Results</h4>
               <p className="text-xs text-gray-500 mt-2 leading-relaxed">
                 Track marks, view assigned classroom grade, and complete admissions.
@@ -191,15 +191,15 @@ export default function HomePage() {
             <h4 className="font-bold text-white uppercase tracking-wider">Contact Info</h4>
             <ul className="space-y-2">
               <li className="flex items-center space-x-2">
-                <MapPin className="h-4 w-4 text-indigo-400" />
+                <MapPin className="h-4 w-4 text-blue-400" />
                 <span>Al Khobar / Dhahran, Eastern Province, KSA</span>
               </li>
               <li className="flex items-center space-x-2">
-                <Phone className="h-4 w-4 text-indigo-400" />
+                <Phone className="h-4 w-4 text-blue-400" />
                 <span>+966 133310071</span>
               </li>
               <li className="flex items-center space-x-2">
-                <Mail className="h-4 w-4 text-indigo-400" />
+                <Mail className="h-4 w-4 text-blue-400" />
                 <span>admissions@madariz.com</span>
               </li>
             </ul>
@@ -208,7 +208,7 @@ export default function HomePage() {
           <div className="space-y-4">
             <h4 className="font-bold text-white uppercase tracking-wider">Accreditations</h4>
             <div className="flex items-center space-x-3 bg-slate-800 p-3 rounded-lg border border-slate-700">
-              <ShieldCheck className="h-8 w-8 text-indigo-400 flex-shrink-0" />
+              <ShieldCheck className="h-8 w-8 text-blue-400 flex-shrink-0" />
               <div>
                 <p className="font-bold text-white leading-none">CBSE Affiliated</p>
                 <p className="text-[10px] text-slate-400 mt-1">Globally Recognized Curriculum Standard</p>
