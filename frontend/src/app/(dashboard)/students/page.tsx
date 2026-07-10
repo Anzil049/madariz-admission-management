@@ -118,102 +118,202 @@ export default function StudentListPage() {
           </Link>
         </div>
       ) : (
-        <div className="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm">
-          <table className="w-full text-left border-collapse">
-            <thead>
-              <tr className="bg-gray-50 border-b border-gray-250 text-xs font-semibold text-gray-500 uppercase tracking-wider">
-                <th className="px-6 py-3">Student Name</th>
-                <th className="px-6 py-3">Applying Grade</th>
-                <th className="px-6 py-3">Date of Birth</th>
-                <th className="px-6 py-3">Status</th>
-                <th className="px-6 py-3">Exam Result</th>
-                <th className="px-6 py-3 text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-gray-200 text-sm text-gray-700">
-              {students.map((student) => {
-                const badgeColor = STATUS_COLORS[student.status] || 'bg-gray-100 text-gray-800';
-                const label = STATUS_LABELS[student.status] || student.status;
+        <div className="space-y-4">
+          {/* Desktop Table View */}
+          <div className="hidden md:block bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm">
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="bg-gray-50 border-b border-gray-250 text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3">Student Name</th>
+                  <th className="px-6 py-3">Applying Grade</th>
+                  <th className="px-6 py-3">Date of Birth</th>
+                  <th className="px-6 py-3">Status</th>
+                  <th className="px-6 py-3">Exam Result</th>
+                  <th className="px-6 py-3 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-200 text-sm text-gray-700">
+                {students.map((student) => {
+                  const badgeColor = STATUS_COLORS[student.status] || 'bg-gray-100 text-gray-800';
+                  const label = STATUS_LABELS[student.status] || student.status;
 
-                return (
-                  <tr key={student._id} className="hover:bg-gray-50/50 transition-colors">
-                    <td className="px-6 py-4 font-semibold text-gray-900">{student.name}</td>
-                    <td className="px-6 py-4">{student.applyingGrade}</td>
-                    <td className="px-6 py-4">
-                      {new Date(student.dob).toLocaleDateString(undefined, {
-                        year: 'numeric',
-                        month: 'long',
-                        day: 'numeric',
-                      })}
-                    </td>
-                    <td className="px-6 py-4">
-                      <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border ${badgeColor}`}>
-                        {label}
-                      </span>
-                    </td>
-                    <td className="px-6 py-4">
-                      {student.isAbsent ? (
-                        <span className="text-red-600 font-bold text-xs uppercase">Absent</span>
-                      ) : student.examScore !== undefined ? (
-                        <div className="flex flex-col text-xs">
-                          <span className="font-bold text-gray-950">{student.examScore} / 100</span>
-                          {student.assignedCourse && (
-                            <span className="text-green-600 font-semibold mt-0.5">
-                              {student.assignedCourse}
-                            </span>
-                          )}
-                        </div>
-                      ) : (
-                        <span className="text-gray-400 text-xs italic">Pending</span>
-                      )}
-                    </td>
-                    <td className="px-6 py-4 text-right space-x-2">
-                      <Link
-                        href={`/students/${student._id}`}
-                        className={`inline-flex items-center space-x-1 text-xs font-semibold px-2.5 py-1 rounded border ${
-                          student.status === 'created'
-                            ? 'text-indigo-600 hover:text-indigo-900 bg-indigo-50 border-indigo-100'
-                            : 'text-gray-600 hover:text-gray-900 bg-gray-50 border-gray-200'
-                        }`}
-                      >
-                        {student.status === 'created' ? (
-                          <>
-                            <Edit2 className="h-3 w-3" />
-                            <span>Edit</span>
-                          </>
+                  return (
+                    <tr key={student._id} className="hover:bg-gray-50/50 transition-colors">
+                      <td className="px-6 py-4 font-semibold text-gray-900">{student.name}</td>
+                      <td className="px-6 py-4">{student.applyingGrade}</td>
+                      <td className="px-6 py-4">
+                        {new Date(student.dob).toLocaleDateString(undefined, {
+                          year: 'numeric',
+                          month: 'long',
+                          day: 'numeric',
+                        })}
+                      </td>
+                      <td className="px-6 py-4">
+                        <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border ${badgeColor}`}>
+                          {label}
+                        </span>
+                      </td>
+                      <td className="px-6 py-4">
+                        {student.isAbsent ? (
+                          <span className="text-red-600 font-bold text-xs uppercase">Absent</span>
+                        ) : student.examScore !== undefined ? (
+                          <div className="flex flex-col text-xs">
+                            <span className="font-bold text-gray-950">{student.examScore} / 100</span>
+                            {student.assignedCourse && (
+                              <span className="text-green-600 font-semibold mt-0.5">
+                                {student.assignedCourse}
+                              </span>
+                            )}
+                          </div>
                         ) : (
-                          <>
-                            <Eye className="h-3 w-3" />
-                            <span>View</span>
-                          </>
+                          <span className="text-gray-400 text-xs italic">Pending</span>
                         )}
+                      </td>
+                      <td className="px-6 py-4 text-right space-x-2">
+                        <Link
+                          href={`/students/${student._id}`}
+                          className={`inline-flex items-center space-x-1 text-xs font-semibold px-2.5 py-1 rounded border ${
+                            student.status === 'created'
+                              ? 'text-indigo-600 hover:text-indigo-900 bg-indigo-50 border-indigo-100'
+                              : 'text-gray-600 hover:text-gray-900 bg-gray-50 border-gray-200'
+                          }`}
+                        >
+                          {student.status === 'created' ? (
+                            <>
+                              <Edit2 className="h-3 w-3" />
+                              <span>Edit</span>
+                            </>
+                          ) : (
+                            <>
+                              <Eye className="h-3 w-3" />
+                              <span>View</span>
+                            </>
+                          )}
+                        </Link>
+
+                        {student.status === 'created' && (
+                          <Link
+                            href={`/students/${student._id}?tab=payment`}
+                            className="inline-flex items-center space-x-1 text-xs font-semibold text-emerald-600 hover:text-emerald-900 bg-emerald-50 border border-emerald-100 px-2.5 py-1 rounded"
+                          >
+                            <CreditCard className="h-3 w-3" />
+                            <span>Pay Fee</span>
+                          </Link>
+                        )}
+
+                        {student.status === 'fee_paid' && (
+                          <Link
+                            href={`/students/${student._id}?tab=slots`}
+                            className="inline-flex items-center space-x-1 text-xs font-semibold text-purple-600 hover:text-purple-900 bg-purple-50 border border-purple-100 px-2.5 py-1 rounded"
+                          >
+                            <Calendar className="h-3 w-3" />
+                            <span>Book Slot</span>
+                          </Link>
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+
+          {/* Mobile Card View */}
+          <div className="grid grid-cols-1 gap-4 md:hidden">
+            {students.map((student) => {
+              const badgeColor = STATUS_COLORS[student.status] || 'bg-gray-100 text-gray-800';
+              const label = STATUS_LABELS[student.status] || student.status;
+
+              return (
+                <div key={student._id} className="bg-white border border-gray-200 rounded-2xl p-5 shadow-sm space-y-4">
+                  <div className="flex justify-between items-start">
+                    <div>
+                      <h4 className="text-sm font-bold text-gray-950">{student.name}</h4>
+                      <p className="text-xs text-gray-500 mt-1">Applying for: Grade {student.applyingGrade}</p>
+                    </div>
+                    <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border ${badgeColor}`}>
+                      {label}
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-4 border-t border-b border-gray-100 py-3 text-xs">
+                    <div>
+                      <span className="text-gray-400 block uppercase font-semibold text-[9px]">Date of Birth</span>
+                      <span className="font-semibold text-gray-700 mt-0.5 block">
+                        {new Date(student.dob).toLocaleDateString(undefined, {
+                          year: 'numeric',
+                          month: 'short',
+                          day: 'numeric',
+                        })}
+                      </span>
+                    </div>
+                    <div>
+                      <span className="text-gray-400 block uppercase font-semibold text-[9px]">Exam Result</span>
+                      <span className="font-semibold text-gray-700 mt-0.5 block">
+                        {student.isAbsent ? (
+                          <span className="text-red-600 font-bold uppercase text-[9px]">Absent</span>
+                        ) : student.examScore !== undefined ? (
+                          <div className="flex flex-col">
+                            <span className="font-bold text-gray-950">{student.examScore} / 100</span>
+                            {student.assignedCourse && (
+                              <span className="text-emerald-700 font-semibold mt-0.5 text-[10px]">
+                                {student.assignedCourse}
+                              </span>
+                            )}
+                          </div>
+                        ) : (
+                          <span className="text-gray-400 italic">Pending</span>
+                        )}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap gap-2 pt-1">
+                    <Link
+                      href={`/students/${student._id}`}
+                      className={`flex-1 text-center inline-flex justify-center items-center space-x-1 text-xs font-semibold py-2 rounded-lg border ${
+                        student.status === 'created'
+                          ? 'text-indigo-600 hover:text-indigo-900 bg-indigo-50 border-indigo-100'
+                          : 'text-gray-600 hover:text-gray-900 bg-gray-50 border-gray-200'
+                      }`}
+                    >
+                      {student.status === 'created' ? (
+                        <>
+                          <Edit2 className="h-3 w-3" />
+                          <span>Edit Details</span>
+                        </>
+                      ) : (
+                        <>
+                          <Eye className="h-3 w-3" />
+                          <span>View Details</span>
+                        </>
+                      )}
+                    </Link>
+
+                    {student.status === 'created' && (
+                      <Link
+                        href={`/students/${student._id}?tab=payment`}
+                        className="flex-1 text-center inline-flex justify-center items-center space-x-1 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 border border-transparent py-2 rounded-lg"
+                      >
+                        <CreditCard className="h-3 w-3" />
+                        <span>Pay Fee</span>
                       </Link>
+                    )}
 
-                      {student.status === 'created' && (
-                        <Link
-                          href={`/students/${student._id}?tab=payment`}
-                          className="inline-flex items-center space-x-1 text-xs font-semibold text-emerald-600 hover:text-emerald-900 bg-emerald-50 border border-emerald-100 px-2.5 py-1 rounded"
-                        >
-                          <CreditCard className="h-3 w-3" />
-                          <span>Pay Fee</span>
-                        </Link>
-                      )}
-
-                      {student.status === 'fee_paid' && (
-                        <Link
-                          href={`/students/${student._id}?tab=slots`}
-                          className="inline-flex items-center space-x-1 text-xs font-semibold text-purple-600 hover:text-purple-900 bg-purple-50 border border-purple-100 px-2.5 py-1 rounded"
-                        >
-                          <Calendar className="h-3 w-3" />
-                          <span>Book Slot</span>
-                        </Link>
-                      )}
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+                    {student.status === 'fee_paid' && (
+                      <Link
+                        href={`/students/${student._id}?tab=slots`}
+                        className="flex-1 text-center inline-flex justify-center items-center space-x-1 text-xs font-semibold text-white bg-purple-600 hover:bg-purple-700 border border-transparent py-2 rounded-lg"
+                      >
+                        <Calendar className="h-3 w-3" />
+                        <span>Book Exam</span>
+                      </Link>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
       )}
     </div>

@@ -8,6 +8,21 @@ export const apiClient = axios.create({
   },
 });
 
+apiClient.interceptors.request.use(
+  (config) => {
+    if (typeof window !== 'undefined') {
+      const token = localStorage.getItem('access_token');
+      if (token) {
+        config.headers.Authorization = `Bearer ${token}`;
+      }
+    }
+    return config;
+  },
+  (error) => {
+    return Promise.reject(error);
+  }
+);
+
 let isRefreshing = false;
 let failedQueue: any[] = [];
 
@@ -46,11 +61,18 @@ apiClient.interceptors.response.use(
       isRefreshing = true;
 
       try {
-        await apiClient.post('/auth/refresh');
+        const refreshResponse = await apiClient.post('/auth/refresh');
+        const newAccessToken = refreshResponse.data?.accessToken;
+        if (newAccessToken && typeof window !== 'undefined') {
+          localStorage.setItem('access_token', newAccessToken);
+        }
         processQueue(null);
         isRefreshing = false;
         return apiClient(originalRequest);
       } catch (refreshError) {
+        if (typeof window !== 'undefined') {
+          localStorage.removeItem('access_token');
+        }
         const error = refreshError as any;
         processQueue(error, null);
         isRefreshing = false;

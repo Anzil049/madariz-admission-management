@@ -2,10 +2,14 @@
 
 import React from 'react';
 import { useAuthStore } from '@/store/useAuthStore';
-import { LogOut, User as UserIcon } from 'lucide-react';
+import { LogOut, User as UserIcon, Menu } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 
-export const Header: React.FC = () => {
+interface HeaderProps {
+  onMenuClick?: () => void;
+}
+
+export const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
   const router = useRouter();
   const { user, logout } = useAuthStore();
 
@@ -15,14 +19,23 @@ export const Header: React.FC = () => {
   };
 
   return (
-    <header className="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-6 z-10">
+    <header className="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-4 md:px-6 z-10">
       <div className="flex items-center space-x-3">
+        {onMenuClick && (
+          <button
+            onClick={onMenuClick}
+            className="p-1.5 hover:bg-gray-100 rounded-lg text-gray-500 hover:text-gray-900 focus:outline-none md:hidden"
+            aria-label="Toggle Menu"
+          >
+            <Menu className="h-5 w-5" />
+          </button>
+        )}
         <img src="/logo.png" alt="Madariz Logo" className="h-9 w-auto object-contain" />
         <div className="flex flex-col">
           <span className="text-sm font-black text-gray-950 leading-tight">MADARIZ</span>
           <span className="text-[9px] uppercase font-bold text-indigo-700 tracking-wider">International School</span>
         </div>
-        <span className="bg-indigo-50 text-indigo-700 text-[10px] px-2 py-0.5 rounded font-bold uppercase tracking-wide">
+        <span className="hidden sm:inline-block bg-indigo-50 text-indigo-700 text-[10px] px-2 py-0.5 rounded font-bold uppercase tracking-wide">
           Al Khobar, KSA
         </span>
       </div>

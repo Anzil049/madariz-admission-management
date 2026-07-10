@@ -58,7 +58,7 @@ export class AuthController {
   async login(@Body() loginDto: LoginDto, @Res({ passthrough: true }) res: Response) {
     const { user, accessToken, refreshToken } = await this.authService.login(loginDto);
     this.setCookies(res, accessToken, refreshToken);
-    return { user };
+    return { user, accessToken };
   }
 
   @Post('refresh')
@@ -67,7 +67,7 @@ export class AuthController {
     const token = req.cookies?.refresh_token;
     const tokens = await this.authService.refresh(token);
     this.setCookies(res, tokens.accessToken, tokens.refreshToken);
-    return { message: 'Token refresh successful' };
+    return { message: 'Token refresh successful', accessToken: tokens.accessToken };
   }
 
   @Post('logout')

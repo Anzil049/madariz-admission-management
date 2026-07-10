@@ -164,78 +164,154 @@ export default function AdmissionsPage() {
           <p className="text-sm text-gray-500 mt-1">There are no records in this workflow state.</p>
         </div>
       ) : (
-        <div className="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm">
-          <table className="w-full text-left border-collapse">
-            <thead>
-              <tr className="bg-gray-50 border-b border-gray-250 text-xs font-semibold text-gray-500 uppercase tracking-wider">
-                <th className="px-6 py-3">Student Name</th>
-                <th className="px-6 py-3">Grade Applied</th>
-                <th className="px-6 py-3">Status</th>
-                <th className="px-6 py-3">Exam Score</th>
-                <th className="px-6 py-3">Course/Grade Assigned</th>
-                <th className="px-6 py-3 text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-gray-200 text-sm text-gray-700">
-              {filteredApps.map((app) => {
-                const badgeColor = STATUS_COLORS[app.status] || 'bg-gray-100 text-gray-800';
-                const label = STATUS_LABELS[app.status] || app.status;
+        <div className="space-y-4">
+          {/* Desktop Table View */}
+          <div className="hidden md:block bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm">
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="bg-gray-50 border-b border-gray-250 text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3">Student Name</th>
+                  <th className="px-6 py-3">Grade Applied</th>
+                  <th className="px-6 py-3">Status</th>
+                  <th className="px-6 py-3">Exam Score</th>
+                  <th className="px-6 py-3">Course/Grade Assigned</th>
+                  <th className="px-6 py-3 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-200 text-sm text-gray-700">
+                {filteredApps.map((app) => {
+                  const badgeColor = STATUS_COLORS[app.status] || 'bg-gray-100 text-gray-800';
+                  const label = STATUS_LABELS[app.status] || app.status;
 
-                return (
-                  <tr key={app._id} className="hover:bg-gray-50/50 transition-colors">
-                    <td className="px-6 py-4 font-semibold text-gray-900">{app.name}</td>
-                    <td className="px-6 py-4">{app.applyingGrade}</td>
-                    <td className="px-6 py-4">
-                      <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border ${badgeColor}`}>
-                        {label}
-                      </span>
-                    </td>
-                    <td className="px-6 py-4 font-mono font-bold">
-                      {app.examScore !== undefined ? `${app.examScore} / 100` : '-'}
-                    </td>
-                    <td className="px-6 py-4 font-semibold text-indigo-950">
-                      {app.assignedCourse || '-'}
-                    </td>
-                    <td className="px-6 py-4 text-right space-x-2">
-                      {app.status === 'slot_booked' && (
-                        <button
-                          onClick={() => {
-                            setActiveStudentId(app._id);
-                            setModalType('score');
-                          }}
-                          className="inline-flex items-center space-x-1 text-xs font-semibold text-indigo-600 hover:text-indigo-900 bg-indigo-50 border border-indigo-100 px-2.5 py-1.5 rounded"
-                        >
-                          <ClipboardEdit className="h-3.5 w-3.5" />
-                          <span>Update Score</span>
-                        </button>
-                      )}
-
-                      {app.status === 'exam_completed' && (
-                        <button
-                          onClick={() => {
-                            setActiveStudentId(app._id);
-                            setModalType('course');
-                            setSelectedCourse(app.applyingGrade); // Default to what they applied for
-                          }}
-                          className="inline-flex items-center space-x-1 text-xs font-semibold text-emerald-600 hover:text-emerald-900 bg-emerald-50 border border-emerald-100 px-2.5 py-1.5 rounded"
-                        >
-                          <GraduationCap className="h-3.5 w-3.5" />
-                          <span>Assign Course</span>
-                        </button>
-                      )}
-
-                      {app.status === 'admission_completed' && (
-                        <span className="inline-flex items-center space-x-1 text-xs font-semibold text-green-700 bg-green-50 px-2 py-1 rounded">
-                          <Check className="h-3.5 w-3.5" />
-                          <span>Admission Finished</span>
+                  return (
+                    <tr key={app._id} className="hover:bg-gray-50/50 transition-colors">
+                      <td className="px-6 py-4 font-semibold text-gray-900">{app.name}</td>
+                      <td className="px-6 py-4">{app.applyingGrade}</td>
+                      <td className="px-6 py-4">
+                        <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border ${badgeColor}`}>
+                          {label}
                         </span>
-                      )}
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+                      </td>
+                      <td className="px-6 py-4 font-mono font-bold">
+                        {app.examScore !== undefined ? `${app.examScore} / 100` : '-'}
+                      </td>
+                      <td className="px-6 py-4 font-semibold text-indigo-950">
+                        {app.assignedCourse || '-'}
+                      </td>
+                      <td className="px-6 py-4 text-right space-x-2">
+                        {app.status === 'slot_booked' && (
+                          <button
+                            onClick={() => {
+                              setActiveStudentId(app._id);
+                              setModalType('score');
+                            }}
+                            className="inline-flex items-center space-x-1 text-xs font-semibold text-indigo-600 hover:text-indigo-900 bg-indigo-50 border border-indigo-100 px-2.5 py-1.5 rounded"
+                          >
+                            <ClipboardEdit className="h-3.5 w-3.5" />
+                            <span>Update Score</span>
+                          </button>
+                        )}
+
+                        {app.status === 'exam_completed' && (
+                          <button
+                            onClick={() => {
+                              setActiveStudentId(app._id);
+                              setModalType('course');
+                              setSelectedCourse(app.applyingGrade); // Default to what they applied for
+                            }}
+                            className="inline-flex items-center space-x-1 text-xs font-semibold text-emerald-600 hover:text-emerald-900 bg-emerald-50 border border-emerald-100 px-2.5 py-1.5 rounded"
+                          >
+                            <GraduationCap className="h-3.5 w-3.5" />
+                            <span>Assign Course</span>
+                          </button>
+                        )}
+
+                        {app.status === 'admission_completed' && (
+                          <span className="inline-flex items-center space-x-1 text-xs font-semibold text-green-700 bg-green-50 px-2 py-1 rounded">
+                            <Check className="h-3.5 w-3.5" />
+                            <span>Admission Finished</span>
+                          </span>
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+
+          {/* Mobile Card View */}
+          <div className="grid grid-cols-1 gap-4 md:hidden">
+            {filteredApps.map((app) => {
+              const badgeColor = STATUS_COLORS[app.status] || 'bg-gray-100 text-gray-800';
+              const label = STATUS_LABELS[app.status] || app.status;
+
+              return (
+                <div key={app._id} className="bg-white border border-gray-200 rounded-2xl p-5 shadow-sm space-y-4">
+                  <div className="flex justify-between items-start">
+                    <div>
+                      <h4 className="text-sm font-bold text-gray-950">{app.name}</h4>
+                      <p className="text-xs text-gray-500 mt-1">Applying for: {app.applyingGrade}</p>
+                    </div>
+                    <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border ${badgeColor}`}>
+                      {label}
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-4 border-t border-b border-gray-100 py-3 text-xs">
+                    <div>
+                      <span className="text-gray-400 block uppercase font-semibold text-[9px]">Exam Score</span>
+                      <span className="font-mono font-bold text-gray-950 mt-0.5 block">
+                        {app.examScore !== undefined ? `${app.examScore} / 100` : '-'}
+                      </span>
+                    </div>
+                    <div>
+                      <span className="text-gray-400 block uppercase font-semibold text-[9px]">Assigned Course</span>
+                      <span className="font-semibold text-indigo-950 mt-0.5 block">
+                        {app.assignedCourse || '-'}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex justify-end pt-1">
+                    {app.status === 'slot_booked' && (
+                      <button
+                        onClick={() => {
+                          setActiveStudentId(app._id);
+                          setModalType('score');
+                        }}
+                        className="w-full text-center inline-flex justify-center items-center space-x-1 text-xs font-semibold py-2 rounded-lg text-indigo-600 hover:text-indigo-900 bg-indigo-50 border border-indigo-100"
+                      >
+                        <ClipboardEdit className="h-3.5 w-3.5" />
+                        <span>Update Score</span>
+                      </button>
+                    )}
+
+                    {app.status === 'exam_completed' && (
+                      <button
+                        onClick={() => {
+                          setActiveStudentId(app._id);
+                          setModalType('course');
+                          setSelectedCourse(app.applyingGrade);
+                        }}
+                        className="w-full text-center inline-flex justify-center items-center space-x-1 text-xs font-semibold py-2 rounded-lg text-emerald-600 hover:text-emerald-900 bg-emerald-50 border border-emerald-100"
+                      >
+                        <GraduationCap className="h-3.5 w-3.5" />
+                        <span>Assign Course</span>
+                      </button>
+                    )}
+
+                    {app.status === 'admission_completed' && (
+                      <span className="w-full text-center inline-flex justify-center items-center space-x-1 text-xs font-semibold py-2 rounded-lg text-green-700 bg-green-50 border border-green-100 animate-in fade-in duration-100">
+                        <Check className="h-3.5 w-3.5" />
+                        <span>Admission Finished</span>
+                      </span>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
       )}
 

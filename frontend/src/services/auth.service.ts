@@ -16,11 +16,21 @@ export const authService = {
 
   async login(input: LoginInput): Promise<{ user: User }> {
     const response = await apiClient.post('/auth/login', input);
-    return response.data;
+    const data = response.data;
+    if (data.accessToken && typeof window !== 'undefined') {
+      localStorage.setItem('access_token', data.accessToken);
+    }
+    return data;
   },
 
   async logout(): Promise<void> {
-    await apiClient.post('/auth/logout');
+    try {
+      await apiClient.post('/auth/logout');
+    } finally {
+      if (typeof window !== 'undefined') {
+        localStorage.removeItem('access_token');
+      }
+    }
   },
 
   async me(): Promise<{ user: User }> {

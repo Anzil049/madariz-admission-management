@@ -6,7 +6,12 @@ import { usePathname } from 'next/navigation';
 import { useAuthStore } from '@/store/useAuthStore';
 import { Users, FileSpreadsheet, CalendarRange, UserPlus } from 'lucide-react';
 
-export const Sidebar: React.FC = () => {
+interface SidebarProps {
+  isOpen?: boolean;
+  onClose?: () => void;
+}
+
+export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
   const pathname = usePathname();
   const { user } = useAuthStore();
 
@@ -41,29 +46,47 @@ export const Sidebar: React.FC = () => {
       ];
 
   return (
-    <aside className="w-64 bg-white border-r border-gray-200 min-h-[calc(100vh-4rem)] flex flex-col justify-between py-6">
-      <div className="space-y-1 px-4">
-        {menuItems.map((item) => {
-          const Icon = item.icon;
-          const isActive = item.href === '/students'
-            ? pathname === '/students' || (pathname.startsWith('/students/') && pathname !== '/students/create')
-            : pathname === item.href || pathname.startsWith(item.href + '/');
+    <aside
+      className={`fixed md:static inset-y-0 left-0 z-30 md:z-auto w-64 bg-white border-r border-gray-200 min-h-screen md:min-h-[calc(100vh-4rem)] flex flex-col justify-between py-6 transition-transform duration-300 transform md:transform-none ${
+        isOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'
+      }`}
+    >
+      <div className="space-y-4">
+        {/* Header on mobile for close button */}
+        <div className="flex md:hidden justify-between items-center px-6 pb-2 border-b border-gray-150">
+          <span className="font-bold text-gray-900 text-sm">Navigation Menu</span>
+          <button
+            onClick={onClose}
+            className="text-gray-400 hover:text-gray-600 focus:outline-none text-lg font-bold"
+          >
+            ✕
+          </button>
+        </div>
 
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`flex items-center space-x-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
-                isActive
-                  ? 'bg-indigo-50 text-indigo-700'
-                  : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
-              }`}
-            >
-              <Icon className={`h-5 w-5 ${isActive ? 'text-indigo-600' : 'text-gray-500'}`} />
-              <span>{item.label}</span>
-            </Link>
-          );
-        })}
+        <div className="space-y-1 px-4">
+          {menuItems.map((item) => {
+            const Icon = item.icon;
+            const isActive = item.href === '/students'
+              ? pathname === '/students' || (pathname.startsWith('/students/') && pathname !== '/students/create')
+              : pathname === item.href || pathname.startsWith(item.href + '/');
+
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={onClose}
+                className={`flex items-center space-x-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+                  isActive
+                    ? 'bg-indigo-50 text-indigo-700'
+                    : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
+                }`}
+              >
+                <Icon className={`h-5 w-5 ${isActive ? 'text-indigo-600' : 'text-gray-500'}`} />
+                <span>{item.label}</span>
+              </Link>
+            );
+          })}
+        </div>
       </div>
 
       <div className="px-6 text-[11px] text-gray-400 font-medium">
