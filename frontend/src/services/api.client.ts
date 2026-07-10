@@ -51,7 +51,8 @@ apiClient.interceptors.response.use(
         isRefreshing = false;
         return apiClient(originalRequest);
       } catch (refreshError) {
-        processQueue(refreshError, null);
+        const error = refreshError as any;
+        processQueue(error, null);
         isRefreshing = false;
 
         // Clear user session store and redirect to login if window is defined
@@ -62,19 +63,19 @@ apiClient.interceptors.response.use(
           }
         }
         
-        const backendMessage = refreshError.response?.data?.message;
+        const backendMessage = error.response?.data?.message;
         const cleanMsg = (backendMessage === 'Invalid refresh token' || backendMessage === 'Refresh token is missing')
           ? 'Your session has expired. Please sign in again.'
           : (backendMessage || 'Session expired.');
 
         // Update error message dynamically for frontend queries
-        if (refreshError.response?.data) {
-          refreshError.response.data.message = cleanMsg;
+        if (error.response?.data) {
+          error.response.data.message = cleanMsg;
         } else {
-          refreshError.message = cleanMsg;
+          error.message = cleanMsg;
         }
 
-        return Promise.reject(refreshError);
+        return Promise.reject(error);
       }
     }
 
