@@ -3,7 +3,7 @@
 import React, { useEffect } from 'react';
 import Link from 'next/link';
 import { useAuthStore } from '@/store/useAuthStore';
-import { ArrowRight, GraduationCap, Sparkles, BookOpen, Clock, Compass, ShieldCheck, Mail, Phone, MapPin } from 'lucide-react';
+import { ArrowRight, GraduationCap, BookOpen, Clock, Compass, ShieldCheck, Mail, Phone, MapPin } from 'lucide-react';
 
 export default function HomePage() {
   const { isAuthenticated, user, checkAuth, isLoading } = useAuthStore();
@@ -54,15 +54,15 @@ export default function HomePage() {
       <section className="flex-1 py-16 px-6 md:px-12 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         <div className="lg:col-span-7 space-y-6">
           <div className="inline-flex items-center space-x-2 bg-indigo-50 border border-indigo-100 rounded-full px-3 py-1 text-indigo-700 text-xs font-bold uppercase tracking-wider">
-            <Sparkles className="h-3.5 w-3.5" />
+            
             <span>Admissions Open for Term 2026/2027</span>
           </div>
           <h1 className="text-4xl md:text-5xl font-black text-gray-950 tracking-tight leading-tight">
-            Nurturing Excellence, <br />
-            <span className="text-indigo-600">Inspiring Minds.</span>
+            Empowering Leaders, <br />
+            <span className="text-indigo-600">Fostering Innovation.</span>
           </h1>
           <p className="text-base text-gray-600 leading-relaxed max-w-xl">
-            Welcome to Madariz International School (Al Khobar, Saudi Arabia). We deliver a globally recognized CBSE curriculum centered around inquiry-based, hands-on learning to shape your child's future.
+            Discover a world-class CBSE education at Madariz International School (Al Khobar, Saudi Arabia) dedicated to academic rigor, practical knowledge, and building critical thinking skills for the global citizens of tomorrow.
           </p>
 
           <div className="flex flex-wrap gap-4 pt-2">
